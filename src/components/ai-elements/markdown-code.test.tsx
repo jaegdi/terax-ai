@@ -19,3 +19,22 @@ describe("markdownCodeText", () => {
     );
   });
 });
+
+describe("MarkdownCode mermaid routing", () => {
+  it("renders ```mermaid fences through the diagram block instead of plain code", async () => {
+    const React = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { MarkdownCode } = await import("./markdown-code");
+
+    const html = renderToStaticMarkup(
+      React.createElement(MarkdownCode, {
+        className: "language-mermaid",
+        children: "graph TD\n  A-->B\n",
+      }),
+    );
+
+    // SSR has no effect run, so the diagram is still loading.
+    expect(html).toContain("Rendering diagram");
+    expect(html).toContain("A--&gt;B");
+  });
+});
