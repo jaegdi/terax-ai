@@ -29,6 +29,13 @@ overrides:
   '@ai-sdk/openai-compatible@2>@ai-sdk/provider': 3.0.13
   '@ai-sdk/openai-compatible@2>@ai-sdk/provider-utils': 4.0.36
   'codemirror-languageserver@1>marked': 17.0.6
+  # Mermaid 11.17 (via @streamdown/mermaid) pins older copies of these. Forcing
+  # one version each keeps a single copy in the lazy diagram chunks. d3-sankey
+  # only uses min/max/sum (d3-array) and linkHorizontal (d3-shape), both in v3.
+  'd3-sankey>d3-array': 3.2.5
+  'd3-sankey>d3-shape': 3.2.1
+  'cytoscape-cose-bilkent>cose-base': 2.2.0
+  'mermaid>marked': 17.0.6
 allowBuilds:
   esbuild: true
   msgpackr-extract: false
